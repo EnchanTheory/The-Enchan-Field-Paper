@@ -1,12 +1,10 @@
-name: Compile LaTeX
+name: Compile LaTeX (candidate)
 
 on:
-  push:
-    branches: [ master, main ]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build_paper:
@@ -17,56 +15,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare build directory
+        run: mkdir -p build/latex
+
       - name: Compile LaTeX document
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
           compiler: latexmk
-          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=build/latex
 
-      - name: Build Zenodo distribution bundle
+      - name: Verify archives and build candidate distribution
         run: python3 .github/scripts/build_zenodo_bundle.py
 
-      - name: Commit compiled PDF and Zenodo bundle on main
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git add main.pdf zenodo_bundle/
-          if git diff --cached --quiet; then
-            echo "Compiled PDF and Zenodo bundle are already synchronized."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "build(paper): sync PDF and Zenodo distribution [skip ci]"
-          git push origin HEAD:main
-
-      - name: Publish v1.0.5 GitHub Release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view v1.0.5 >/dev/null 2>&1; then
-            echo "GitHub Release v1.0.5 already exists; no action needed."
-            exit 0
-          fi
-          cp main.pdf The_Enchan_Field_v1.0.5.pdf
-          gh release create v1.0.5 The_Enchan_Field_v1.0.5.pdf \
-            --target "$(git rev-parse HEAD)" \
-            --title "The Enchan Field v1.0.5 — Mathematical Clarifications" \
-            --notes-file RELEASE_NOTES_v1.0.5.md \
-            --latest
-
-      - name: Upload PDF as Artifact
+      - name: Upload candidate PDF and source distribution
         uses: actions/upload-artifact@v4
         with:
-          name: The_Enchan_Field_Paper
-          path: main.pdf
-
-      - name: Upload Zenodo distribution files as Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: The_Enchan_Field_Zenodo_Bundle
+          name: The_Enchan_Field_Build_Candidate
           path: |
-            zenodo_bundle/The-Enchan-Field-Paper-v*.zip
-            zenodo_bundle/The_Enchan_Field_v*.pdf
+            build/v*/The-Enchan-Field-Paper-v*.pdf
+            build/v*/The-Enchan-Field-Paper-v*.zip
+            build/v*/MANIFEST_SHA256.txt
           if-no-files-found: error

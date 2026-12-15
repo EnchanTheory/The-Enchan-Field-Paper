@@ -1,3 +1,5 @@
-# Paper 4 — v1.1 minor correction candidate (#501)
+# The Enchan Field — v1.1 source
 
-Base: published v1.0.5 source at b185ff9b81320035fabfb2b744fc3c8a0cb4ac42. Clarifies the logarithmic-profile gradient contribution versus total energy, including potential cancellation; derives the unchanged flat-rotation scaling from the geometric readout. No new global solution asserted. Parent figures are inherited, and original published main.tex is preserved. Compare with extracted release, compile and package before publication. Candidate only.
+Current published manuscript (14 December 2026). This standalone source directory contains the manuscript, figures and provenance/license files. The original source ZIP and PDF are preserved in [the publication archive](../zenodo_bundle/v1.1). The browsing guide is maintained separately from the original ZIP's README.
+
+From this directory, compile with `latexmk -pdf -file-line-error -halt-on-error -interaction=nonstopmode main.tex` (a TeX distribution with the manuscript's packages is required). Rebuilding does not replace the original published PDF. For changes, see [the release notes](../RELEASE_NOTES_v1.1.md). Cite the [Concept DOI](https://doi.org/10.5281/zenodo.20121394).

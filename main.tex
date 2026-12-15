@@ -33,7 +33,7 @@ An Effective Field Framework for Geometric Stabilization and Non-Linear Relaxati
 \affil[1]{Tokyo, Japan\\
 \texttt{enchan.theory@gmail.com}}
 
-\date{First published May 11, 2026 --- v1.0.5 November 19, 2026}
+\date{First published May 11, 2026 --- Version 1.1, December 14, 2026}
 
 %===========================
 % Document
@@ -199,12 +199,43 @@ where $\eta$ and $r_c$ are constants.
 
 Defining the interaction field intensity as $D(r) = \|\nabla S\|$, we obtain:
 \begin{equation}
-D(r) \sim \frac{\eta}{r}.
+D(r) \sim \frac{|\eta|}{r}.
 \end{equation}
-The corresponding energy density scales as $\rho(r) \propto 1/r^2$. In a Newtonian approximation, the enclosed effective mass profile $M(r)$ grows linearly with $r$, resulting in an approximately constant circular velocity for a test particle:
+In the weak-gradient quadratic regime, the static gradient contribution
+to a positive-energy realization of the field scales as $D^2\propto r^{-2}$.
+This is not a general statement about the total energy density: the
+self-interaction potential relative to its reference value, the source
+contribution where present, and the chosen stress-energy prescription
+must also be included. A potential contribution of comparable order can
+modify or cancel the gradient scaling. For example, in the static
+source-free spherical quadratic limit with $\mu=1$ and the sign convention
+of Eq.~\eqref{eq:FieldEqMu}, $\nabla^2 S=V'(S)$.
+For an exact logarithmic profile on an annulus, $\nabla^2 S=\eta/r^2$,
+hence
+\[
+ V(S(r))-V_*=-\frac{\eta^2}{2r^2}.
+\]
+The potential contribution cancels the positive quadratic gradient term
+$|\nabla S|^2/2$ in the corresponding split energy relative to $V_*$.
+This is a local illustrative counterexample to inferring total density
+from the gradient alone, not a claim of a globally stable solution.
+The logarithmic profile itself requires compatible field equations and
+boundary data.
+
+Independently of this energy-density interpretation, using the
+weak-field geometric readout $\bm g=c^2\nabla S$ of the Enchan physical
+branch on a finite radial interval, an inward logarithmic profile
+($\eta<0$ in this convention) gives
 \begin{equation}
-v^2(r) = \frac{G M(r)}{r} \approx \text{const}.
+g_r\simeq \frac{c^2\eta}{r},\qquad
+v^2(r)=-r g_r\simeq -c^2\eta.
 \end{equation}
+A Newtonian equivalent dynamical mass, defined downstream by
+$M_{\rm dyn}(r)=r^2|g_r|/G$, then grows linearly with $r$.
+Its equivalent density $[4\pi r^2]^{-1}\mathrm{d} M_{\rm dyn}/\mathrm{d} r$
+scales as $r^{-2}$, but need not equal the field's actual energy density
+divided by $c^2$. These are conditional weak-field scalings, not a
+globally asymptotically flat logarithmic solution.
 
 This demonstrates that flat rotation curves can be modeled as an emergent consequence of the asymptotic geometry of $S$, without beginning from an additional particulate mass assumption. The purpose of this section is not to complete a cosmological model, but to show how Enchan Field geometry can reproduce the form of a known stabilization signature.
 
